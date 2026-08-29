@@ -15,30 +15,46 @@
 <h1>Footage Bin — Privacy Policy</h1>
 <p class="updated">Last updated: 2026-08-29</p>
 
-<p>Footage Bin is an offline video-triage tool. It does not collect,
-store, transmit, or share any personal data, usage data, or file
-content — from you or about you.</p>
+<p>Footage Bin is a video-triage tool that runs almost entirely on your
+device. It does not collect, store, transmit, or share your video
+files, filenames, thumbnails, or any personal data. The only thing
+that ever leaves your device is a small amount of anonymous usage
+telemetry, described below, which you can turn off at any time in the
+app's Settings screen.</p>
 
 <h2>What the app does with your files</h2>
 <p>You pick an input folder and an output folder using Android's Storage
 Access Framework. Footage Bin reads video files from the input folder
 only to show thumbnails and let you trim/merge clips, and writes the
 clips you choose to keep into the output folder you selected. Every
-part of this happens on your device. The app has no network permission
-and cannot send your videos, thumbnails, or any other data anywhere.</p>
+part of this happens on your device — the app's network access is
+limited to the anonymous telemetry described below, and never sends
+your videos, thumbnails, filenames, or folder paths anywhere.</p>
 
 <h2>Accounts, analytics, ads</h2>
-<p>There are no user accounts, no sign-in, no analytics SDK, no
-crash-reporting SDK, and no advertising in this app.</p>
+<p>There are no user accounts, no sign-in, no crash-reporting SDK, and
+no advertising in this app.</p>
+
+<p>The app sends a small number of anonymous usage events — for
+example, that the app was opened, or that an export or merge finished
+and how many clips were involved — to PostHog, an analytics provider,
+to help us understand which features are actually used. These events
+never include your video files, filenames, thumbnails, or folder
+paths, and are not linked to your name, email, or any account — only
+a random identifier generated for this app install. You can turn this
+off at any time from the app's Settings screen ("Share anonymous usage
+data").</p>
 
 <h2>Permissions</h2>
-<p>The app requests only the permissions needed to run a foreground
+<p>The app requests the permissions needed to run a foreground
 export/merge job with a visible progress notification
 (<code>FOREGROUND_SERVICE</code>,
 <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code>,
-<code>POST_NOTIFICATIONS</code>) and folder access via the system file
-picker (Storage Access Framework). None of these grant the app network
-access or background data collection.</p>
+<code>POST_NOTIFICATIONS</code>), folder access via the system file
+picker (Storage Access Framework), and network access
+(<code>INTERNET</code>), used only to send the anonymous usage events
+described above — never to transmit your video files or folder
+contents.</p>
 
 <h2>Changes to this policy</h2>
 <p>If this policy ever changes, the updated version will be posted at
