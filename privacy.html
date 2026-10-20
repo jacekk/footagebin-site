@@ -13,23 +13,49 @@
 </head>
 <body>
 <h1>Footage Bin — Privacy Policy</h1>
-<p class="updated">Last updated: 2026-08-29</p>
+<p class="updated">Last updated: 2026-10-20</p>
 
 <p>Footage Bin is a video-triage tool that runs almost entirely on your
-device. It does not collect, store, transmit, or share your video
-files, filenames, thumbnails, or any personal data. The only thing
-that ever leaves your device is a small amount of anonymous usage
-telemetry, described below, which you can turn off at any time in the
-app's Settings screen.</p>
+device. It does not collect or store your video files, filenames,
+thumbnails, or any personal data, and never uploads your videos. Only
+two things ever leave your device: a small amount of anonymous usage
+telemetry, which you can turn off at any time in the app's Settings
+screen, and — only if you set up the optional Analyze feature with
+your own Anthropic API key and run it — thumbnail images of the videos
+you choose to analyze, sent to Anthropic. Both are described below.</p>
 
 <h2>What the app does with your files</h2>
 <p>You pick an input folder and an output folder using Android's Storage
 Access Framework. Footage Bin reads video files from the input folder
 only to show thumbnails and let you trim/merge clips, and writes the
-clips you choose to keep into the output folder you selected. Every
-part of this happens on your device — the app's network access is
-limited to the anonymous telemetry described below, and never sends
-your videos, thumbnails, filenames, or folder paths anywhere.</p>
+clips you choose to keep into the output folder you selected. All of
+this happens on your device. Apart from the optional Analyze feature
+below, the app's network access is limited to the anonymous telemetry,
+and it never sends your videos, filenames, or folder paths anywhere.</p>
+
+<h2>Optional Analyze feature (Anthropic Claude API)</h2>
+<p>Analyze is off unless you turn it on by entering your own Anthropic
+API key in Settings. When you run it, the app sends Anthropic's Claude
+API a few contact sheets for each video you chose to analyze: grids of
+small, low-resolution thumbnails taken from the video, along with fixed
+instructions asking which thumbnails show someone off the ground. The
+app never sends the video files themselves, their filenames, folder
+paths, or anything else about your device. The answers come straight
+back to the app and are saved only on your device, as pre-marks for
+your own review.</p>
+
+<p>These requests go directly from your phone to Anthropic, under your
+own API key and Anthropic account; we never see them, and they are
+billed to that account. Anthropic handles this data under its own
+terms and privacy policy (see
+<a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>).
+If you choose the cheaper "Batch" mode, the request is held by
+Anthropic until the batch finishes and the app collects the answers.</p>
+
+<p>Your API key is stored only on your device, encrypted with a key held
+in the Android Keystore, and is excluded from backups and device
+transfers. It is sent only to Anthropic, to authenticate your requests.
+You can remove it at any time in Settings.</p>
 
 <h2>Accounts, analytics, ads</h2>
 <p>There are no user accounts, no sign-in, no crash-reporting SDK, and
@@ -40,7 +66,8 @@ example, that the app was opened, or that an export or merge finished
 and how many clips were involved — to PostHog, an analytics provider,
 to help us understand which features are actually used. These events
 never include your video files, filenames, thumbnails, or folder
-paths, and are not linked to your name, email, or any account — only
+paths, or anything sent to or received from Anthropic, and are not
+linked to your name, email, or any account — only
 a random identifier generated for this app install. You can turn this
 off at any time from the app's Settings screen ("Share anonymous usage
 data").</p>
@@ -53,8 +80,8 @@ export/merge job with a visible progress notification
 <code>POST_NOTIFICATIONS</code>), folder access via the system file
 picker (Storage Access Framework), and network access
 (<code>INTERNET</code>), used only to send the anonymous usage events
-described above — never to transmit your video files or folder
-contents.</p>
+and, if you use Analyze, the thumbnail sheets described above — never
+to transmit your video files or folder contents.</p>
 
 <h2>Changes to this policy</h2>
 <p>If this policy ever changes, the updated version will be posted at
